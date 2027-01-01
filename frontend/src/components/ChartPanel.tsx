@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import BorderGlow from './reactbits/BorderGlow';
+import MagicBento from './reactbits/MagicBento';
 
 interface ChartPanelProps {
   title: string;
@@ -30,7 +30,7 @@ export function ChartPanel({
   bare = false,
 }: ChartPanelProps) {
   const inner = (
-    <div className={bare ? 'w-full' : 'p-4'}>
+    <div className="w-full">
       <div className="mb-3 text-center">
         <h3 className="text-sm font-semibold text-white">{title}</h3>
         {subtitle && <p className="text-xs text-zinc-400">{subtitle}</p>}
@@ -69,18 +69,20 @@ export function ChartPanel({
   }
 
   return (
-    <BorderGlow
-      className="h-full"
-      backgroundColor="#0d0d10"
-      borderRadius={16}
-      glowRadius={28}
-      glowIntensity={0.8}
-      edgeSensitivity={25}
-      fillOpacity={0.28}
-      glowColor="195 85 55"
-      colors={['#38bdf8', '#2dd4bf', '#f97316']}
-    >
-      {inner}
-    </BorderGlow>
+    <MagicBento
+      className="uhi-bento uhi-bento--padded h-full"
+      columns={1}
+      gap={0}
+      radius={20}
+      glowColor="#38bdf8"
+      enableBorderGlow
+      enableSpotlight
+      spotlightRadius={300}
+      clickEffect={false}
+      textAutoHide={false}
+      intro={false}
+      style={{ gridAutoRows: 'auto' }}
+      items={[{ id: title, content: inner }]}
+    />
   );
 }

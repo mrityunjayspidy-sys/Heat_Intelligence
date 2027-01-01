@@ -1,5 +1,5 @@
 import { Thermometer } from 'lucide-react';
-import BorderGlow from './reactbits/BorderGlow';
+import MagicBento from './reactbits/MagicBento';
 
 interface TemperatureCardProps {
   title: string;
@@ -22,11 +22,11 @@ const ACCENT_MAP = {
   rose: 'border-red-500/35 bg-red-500/10 text-red-300',
 };
 
-const GLOW_MAP = {
-  amber: { glowColor: '28 92 60', colors: ['#f97316', '#fbbf24', '#ef4444'] },
-  sky: { glowColor: '199 89 58', colors: ['#38bdf8', '#2dd4bf', '#60a5fa'] },
-  emerald: { glowColor: '170 76 50', colors: ['#2dd4bf', '#10b981', '#38bdf8'] },
-  rose: { glowColor: '355 82 60', colors: ['#ef4444', '#f97316', '#fb7185'] },
+const GLOW_HEX = {
+  amber: '#f97316',
+  sky: '#38bdf8',
+  emerald: '#2dd4bf',
+  rose: '#ef4444',
 };
 
 export function TemperatureCard({
@@ -39,11 +39,7 @@ export function TemperatureCard({
   bare = false,
 }: TemperatureCardProps) {
   const inner = (
-    <div
-      className={`${
-        bare ? 'flex h-full flex-col items-center justify-center' : 'flex h-full flex-col items-center justify-center p-5'
-      } text-center`}
-    >
+    <div className="flex h-full flex-col items-center justify-center text-center">
       <div className="flex items-center justify-center gap-1.5">
         <span
           className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${ACCENT_MAP[accent]}`}
@@ -65,20 +61,21 @@ export function TemperatureCard({
     return inner;
   }
 
-  const palette = GLOW_MAP[accent];
   return (
-    <BorderGlow
-      className="h-full"
-      backgroundColor="#0d0d10"
-      borderRadius={16}
-      glowRadius={26}
-      glowIntensity={0.85}
-      edgeSensitivity={25}
-      fillOpacity={0.3}
-      glowColor={palette.glowColor}
-      colors={palette.colors}
-    >
-      {inner}
-    </BorderGlow>
+    <MagicBento
+      className="uhi-bento uhi-bento--padded h-full"
+      columns={1}
+      gap={0}
+      radius={20}
+      glowColor={GLOW_HEX[accent]}
+      enableBorderGlow
+      enableSpotlight
+      spotlightRadius={280}
+      clickEffect={false}
+      textAutoHide={false}
+      intro={false}
+      style={{ gridAutoRows: 'auto' }}
+      items={[{ id: title, content: inner }]}
+    />
   );
 }

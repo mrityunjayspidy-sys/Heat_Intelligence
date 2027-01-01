@@ -1,7 +1,7 @@
 import { Download, FileJson, FileSpreadsheet, FileText, Loader2, Map as MapIcon } from 'lucide-react';
 import { useState } from 'react';
-import BorderGlow from './reactbits/BorderGlow';
-import GlassIcons, { GlassIconsItem } from './reactbits/GlassIcons';
+import MagicBento from './reactbits/MagicBento';
+import SpecularButton from './reactbits/SpecularButton';
 
 interface ExportPanelProps {
   onExportCsv?: () => Promise<void>;
@@ -39,77 +39,106 @@ export function ExportPanel({
     }
   };
 
-  const items: GlassIconsItem[] = [];
-  if (onExportCsv) {
-    items.push({
-      id: 'csv',
-      label: busy === 'csv' ? 'Exporting...' : 'CSV (Pandas)',
-      disabled: disabled || busy !== null,
-      onClick: () => void run('csv', 'CSV export', onExportCsv),
-      icon: busy === 'csv' ? <Loader2 className="animate-spin" /> : <FileSpreadsheet />,
-    });
-  }
-  if (onExportJson) {
-    items.push({
-      id: 'json',
-      label: busy === 'json' ? 'Exporting...' : 'JSON Report',
-      disabled: disabled || busy !== null,
-      onClick: () => void run('json', 'JSON report', onExportJson),
-      icon: busy === 'json' ? <Loader2 className="animate-spin" /> : <FileJson />,
-    });
-  }
-  if (onExportPdf) {
-    items.push({
-      id: 'pdf',
-      label: busy === 'pdf' ? 'Generating...' : 'PDF (ReportLab)',
-      disabled: disabled || busy !== null,
-      onClick: () => void run('pdf', 'PDF report', onExportPdf),
-      icon: busy === 'pdf' ? <Loader2 className="animate-spin" /> : <FileText />,
-    });
-  }
-  if (onExportMapHtml) {
-    items.push({
-      id: 'html',
-      label: busy === 'html' ? 'Building...' : 'Folium Map HTML',
-      disabled: disabled || busy !== null,
-      onClick: () => void run('html', 'Folium HTML map', onExportMapHtml),
-      icon: busy === 'html' ? <Loader2 className="animate-spin" /> : <MapIcon />,
-    });
-  }
-
   const inner = (
-    <div className={`${bare ? 'w-full' : 'p-4'} text-center`}>
+    <div className="w-full text-center">
       <div className="mb-4 flex items-center justify-center gap-2">
         <Download className="h-4 w-4 text-orange-400" />
         <h3 className="text-sm font-semibold text-white">Export Results & Reports</h3>
       </div>
 
-      <div className="pb-6">
-        <GlassIcons
-          items={items}
-          size={58}
-          gap={44}
-          columns={Math.max(1, items.length)}
-          roundness={0.6}
-          refraction={0.9}
-          bevel={0.6}
-          dispersion={0.6}
-          frost={0.15}
-          shine={0.85}
-          tint="#dfdfdf"
-          tintOpacity={0.06}
-          iconColor="#ffffff"
-          plate="none"
-          hover="press"
-          parallax={1}
-          labels="always"
-          intro={false}
-          theme="dark"
-        />
+      <div className="flex flex-wrap justify-center gap-3">
+        {onExportCsv && (
+          <SpecularButton
+            size="sm"
+            radius={14}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={0.9}
+            idleIntensity={0.3}
+            disabled={disabled || busy !== null}
+            onClick={() => void run('csv', 'CSV export', onExportCsv)}
+          >
+            {busy === 'csv' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-400" />
+            ) : (
+              <FileSpreadsheet className="h-3.5 w-3.5 text-teal-400" />
+            )}
+            <span>{busy === 'csv' ? 'Exporting...' : 'CSV (Pandas)'}</span>
+          </SpecularButton>
+        )}
+        {onExportJson && (
+          <SpecularButton
+            size="sm"
+            radius={14}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={0.9}
+            idleIntensity={0.3}
+            disabled={disabled || busy !== null}
+            onClick={() => void run('json', 'JSON report', onExportJson)}
+          >
+            {busy === 'json' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
+            ) : (
+              <FileJson className="h-3.5 w-3.5 text-sky-400" />
+            )}
+            <span>{busy === 'json' ? 'Exporting...' : 'JSON Report'}</span>
+          </SpecularButton>
+        )}
+        {onExportPdf && (
+          <SpecularButton
+            size="sm"
+            radius={14}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={0.9}
+            idleIntensity={0.3}
+            disabled={disabled || busy !== null}
+            onClick={() => void run('pdf', 'PDF report', onExportPdf)}
+          >
+            {busy === 'pdf' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-red-400" />
+            ) : (
+              <FileText className="h-3.5 w-3.5 text-red-400" />
+            )}
+            <span>{busy === 'pdf' ? 'Generating...' : 'PDF (ReportLab)'}</span>
+          </SpecularButton>
+        )}
+        {onExportMapHtml && (
+          <SpecularButton
+            size="sm"
+            radius={14}
+            tint="#ffffff"
+            tintOpacity={0.04}
+            textColor="#f5f5f5"
+            lineColor="#ffffff"
+            baseColor="#525252"
+            intensity={0.9}
+            idleIntensity={0.3}
+            disabled={disabled || busy !== null}
+            onClick={() => void run('html', 'Folium HTML map', onExportMapHtml)}
+          >
+            {busy === 'html' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-orange-400" />
+            ) : (
+              <MapIcon className="h-3.5 w-3.5 text-orange-400" />
+            )}
+            <span>{busy === 'html' ? 'Building...' : 'Folium Map HTML'}</span>
+          </SpecularButton>
+        )}
       </div>
 
-      {success && <p className="mt-2 text-xs text-teal-400">{success}</p>}
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {success && <p className="mt-3 text-xs text-teal-400">{success}</p>}
+      {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
     </div>
   );
 
@@ -118,17 +147,20 @@ export function ExportPanel({
   }
 
   return (
-    <BorderGlow
-      backgroundColor="#0d0d10"
-      borderRadius={16}
-      glowRadius={26}
-      glowIntensity={0.8}
-      edgeSensitivity={25}
-      fillOpacity={0.28}
-      glowColor="28 90 58"
-      colors={['#f97316', '#2dd4bf', '#38bdf8']}
-    >
-      {inner}
-    </BorderGlow>
+    <MagicBento
+      className="uhi-bento uhi-bento--padded"
+      columns={1}
+      gap={0}
+      radius={20}
+      glowColor="#f97316"
+      enableBorderGlow
+      enableSpotlight
+      spotlightRadius={300}
+      clickEffect={false}
+      textAutoHide={false}
+      intro={false}
+      style={{ gridAutoRows: 'auto' }}
+      items={[{ id: 'export-panel', content: inner }]}
+    />
   );
 }

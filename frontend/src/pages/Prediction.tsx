@@ -7,11 +7,11 @@ import { MapLayerType, MapView } from '../components/MapView';
 import { Sidebar } from '../components/Sidebar';
 import { TemperatureCard } from '../components/TemperatureCard';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
-import GlassIcons from '../components/reactbits/GlassIcons';
 import GlideSelect from '../components/reactbits/GlideSelect';
 import MagicBento from '../components/reactbits/MagicBento';
 import RubberSegment from '../components/reactbits/RubberSegment';
 import ScrubField from '../components/reactbits/ScrubField';
+import SpecularButton from '../components/reactbits/SpecularButton';
 import VariableProximity from '../components/reactbits/VariableProximity';
 import { exportCsv, exportJson, exportPdf } from '../services/exportService';
 import { predictArea, predictLst } from '../services/predictionService';
@@ -791,37 +791,29 @@ export function Prediction({ status }: PredictionProps) {
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-5 pt-2 pb-6 sm:col-span-2 md:col-span-5">
-                      <GlassIcons
-                        items={[
-                          {
-                            id: 'predict-lst',
-                            label: manualLoading ? 'Predicting...' : 'Predict LST',
-                            title: 'Predict Land Surface Temperature',
-                            disabled: manualLoading || !modelReady,
-                            onClick: () => manualFormRef.current?.requestSubmit(),
-                            icon: manualLoading ? <Loader2 className="animate-spin" /> : <Cpu />,
-                          },
-                        ]}
-                        size={56}
-                        gap={0}
-                        columns={1}
-                        roundness={0.6}
-                        refraction={0.9}
-                        bevel={0.6}
-                        dispersion={0.6}
-                        frost={0.15}
-                        shine={0.85}
-                        tint="#dfdfdf"
-                        tintOpacity={0.06}
-                        iconColor="#ffffff"
-                        plate="none"
-                        hover="press"
-                        parallax={1}
-                        labels="always"
-                        intro={false}
-                        theme="dark"
-                      />
+                    <div className="flex flex-wrap items-center justify-center gap-5 pt-2 sm:col-span-2 md:col-span-5">
+                      <SpecularButton
+                        type="submit"
+                        size="md"
+                        radius={14}
+                        tint="#ffffff"
+                        tintOpacity={0.05}
+                        textColor="#f5f5f5"
+                        lineColor="#ffffff"
+                        baseColor="#525252"
+                        intensity={1}
+                        idleIntensity={0.35}
+                        disabled={manualLoading || !modelReady}
+                      >
+                        {manualLoading ? (
+                          <Loader2 className="h-4 w-4 animate-spin text-orange-400" />
+                        ) : (
+                          <Cpu className="h-4 w-4 text-orange-400" />
+                        )}
+                        <span>
+                          {manualLoading ? 'Predicting...' : 'Predict Land Surface Temperature'}
+                        </span>
+                      </SpecularButton>
                       {manualResult && (
                         <div className="rounded-xl border border-orange-500/35 bg-orange-500/10 px-4 py-2 text-sm text-orange-200">
                           <strong>Model Prediction:</strong> {manualResult.predicted_lst_c.toFixed(2)}{' '}

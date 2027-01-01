@@ -25,11 +25,11 @@ import { MapLayerType, MapView } from '../components/MapView';
 import { Sidebar } from '../components/Sidebar';
 import { TemperatureCard } from '../components/TemperatureCard';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
-import GlassIcons, { GlassIconsItem } from '../components/reactbits/GlassIcons';
 import GlideSelect from '../components/reactbits/GlideSelect';
 import MagicBento from '../components/reactbits/MagicBento';
 import RubberSegment from '../components/reactbits/RubberSegment';
 import ScrubField from '../components/reactbits/ScrubField';
+import SpecularButton from '../components/reactbits/SpecularButton';
 import SwipeRow from '../components/reactbits/SwipeRow';
 import VariableProximity from '../components/reactbits/VariableProximity';
 import { simulateCoolingScenario } from '../services/digitalTwinService';
@@ -459,80 +459,70 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                           />
                         </div>
 
-                        <div className="pt-2 pb-6">
-                          <GlassIcons
-                            items={[
-                              {
-                                id: 'save-intervention',
-                                label: editingId ? 'Update' : 'Add Entry',
-                                onClick: () => interventionFormRef.current?.requestSubmit(),
-                                icon: editingId ? <Check /> : <Plus />,
-                              },
-                              ...(editingId
-                                ? [
-                                    {
-                                      id: 'cancel-edit',
-                                      label: 'Cancel',
-                                      onClick: () => setEditingId(null),
-                                      icon: <X />,
-                                    },
-                                  ]
-                                : []),
-                            ]}
-                            size={44}
-                            gap={36}
-                            columns={editingId ? 2 : 1}
-                            roundness={0.6}
-                            refraction={0.9}
-                            bevel={0.6}
-                            dispersion={0.6}
-                            frost={0.15}
-                            shine={0.85}
-                            tint="#dfdfdf"
-                            tintOpacity={0.06}
-                            iconColor="#ffffff"
-                            plate="none"
-                            hover="press"
-                            parallax={1}
-                            labels="always"
-                            intro={false}
-                            theme="dark"
-                          />
+                        <div className="flex flex-wrap justify-center gap-2.5 pt-2">
+                          <SpecularButton
+                            type="submit"
+                            size="sm"
+                            radius={12}
+                            tint="#ffffff"
+                            tintOpacity={0.05}
+                            textColor="#f5f5f5"
+                            lineColor="#ffffff"
+                            baseColor="#525252"
+                            intensity={0.95}
+                            idleIntensity={0.3}
+                          >
+                            {editingId ? (
+                              <Check className="h-3.5 w-3.5 text-teal-400" />
+                            ) : (
+                              <Plus className="h-3.5 w-3.5 text-teal-400" />
+                            )}
+                            <span>{editingId ? 'Update' : 'Add Entry'}</span>
+                          </SpecularButton>
+                          {editingId && (
+                            <SpecularButton
+                              size="sm"
+                              radius={12}
+                              tint="#ffffff"
+                              tintOpacity={0.03}
+                              textColor="#f5f5f5"
+                              lineColor="#ffffff"
+                              baseColor="#525252"
+                              intensity={0.85}
+                              idleIntensity={0.25}
+                              onClick={() => setEditingId(null)}
+                            >
+                              <X className="h-3.5 w-3.5 text-zinc-300" />
+                              <span>Cancel</span>
+                            </SpecularButton>
+                          )}
                         </div>
                       </form>
 
-                      <div className="pt-2 pb-6 text-center">
-                        <GlassIcons
-                          items={[
-                            {
-                              id: 'run-simulation',
-                              label: loading ? 'Simulating...' : 'Run Simulation',
-                              title: 'Run Digital Twin Simulation',
-                              disabled:
-                                loading || !modelReady || !datasetReady || interventions.length === 0,
-                              onClick: handleRunSimulation,
-                              icon: loading ? <Loader2 className="animate-spin" /> : <Sparkles />,
-                            },
-                          ]}
-                          size={58}
-                          gap={0}
-                          columns={1}
-                          roundness={0.6}
-                          refraction={0.9}
-                          bevel={0.6}
-                          dispersion={0.6}
-                          frost={0.15}
-                          shine={0.85}
-                          tint="#dfdfdf"
+                      <div className="flex justify-center pt-1">
+                        <SpecularButton
+                          size="md"
+                          radius={14}
+                          tint="#ffffff"
                           tintOpacity={0.06}
-                          iconColor="#ffffff"
-                          plate="none"
-                          hover="press"
-                          parallax={1}
-                          labels="always"
-                          intro={false}
-                          theme="dark"
-                        />
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={1}
+                          idleIntensity={0.38}
+                          className="w-full"
+                          disabled={
+                            loading || !modelReady || !datasetReady || interventions.length === 0
+                          }
+                          onClick={handleRunSimulation}
+                        >
+                          {loading ? (
+                            <Loader2 className="h-4 w-4 animate-spin text-teal-400" />
+                          ) : (
+                            <Sparkles className="h-4 w-4 text-teal-400" />
+                          )}
+                          <span>{loading ? 'SIMULATING...' : 'RUN SIMULATION'}</span>
+                        </SpecularButton>
                       </div>
                     </Sidebar>
                   ),
@@ -632,7 +622,7 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                                   type="button"
                                   onPointerDown={(e) => e.stopPropagation()}
                                   onClick={() => startEdit(item)}
-                                  className="uhi-glass-btn h-8 w-8"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-zinc-900/80 text-white transition hover:border-white/50 hover:bg-zinc-800"
                                   title="Edit intervention"
                                   aria-label={`Edit ${item.label}`}
                                 >
@@ -989,176 +979,206 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                       <div className="text-sm font-semibold text-white">
                         G. Export Digital Twin Outputs
                       </div>
-                      <div className="pt-1 pb-6">
-                        <GlassIcons
-                          items={
-                            [
-                              {
-                                id: 'export-spatial-csv',
-                                label: 'Spatial CSV',
-                                title: 'CSV Spatial Predictions',
-                                icon: <FileSpreadsheet />,
-                                onClick: () =>
-                                  void runExport('CSV spatial predictions', () =>
-                                    exportCsv(
-                                      result.spatial_points as unknown as Record<string, unknown>[],
-                                      'digital_twin_spatial_predictions.csv'
-                                    )
-                                  ),
-                              },
-                              {
-                                id: 'export-log-csv',
-                                label: 'Log CSV',
-                                title: 'CSV Intervention Log',
-                                icon: <ListOrdered />,
-                                onClick: () =>
-                                  void runExport('CSV intervention log', () =>
-                                    exportCsv(
-                                      result.intervention_log as unknown as Record<string, unknown>[],
-                                      'digital_twin_intervention_log.csv'
-                                    )
-                                  ),
-                              },
-                              {
-                                id: 'export-summary-csv',
-                                label: 'Report CSV',
-                                title: 'CSV Report',
-                                icon: <FileBarChart />,
-                                onClick: () =>
-                                  void runExport('CSV summary report', () =>
-                                    exportCsv(
-                                      [
-                                        {
-                                          scenario_id: result.scenario_id,
-                                          city: result.city,
-                                          place: result.place,
-                                          baseline_mean_lst_c: result.baseline_mean_lst_c,
-                                          proposed_mean_lst_c: result.proposed_mean_lst_c,
-                                          mean_change_c: result.mean_estimated_lst_change_c,
-                                          median_change_c: result.median_estimated_lst_change_c,
-                                          max_change_c: result.max_estimated_lst_change_c,
-                                          total_budget_inr: result.budget.total_budget_inr,
-                                        },
-                                      ],
-                                      'digital_twin_summary_report.csv'
-                                    )
-                                  ),
-                              },
-                              {
-                                id: 'export-json',
-                                label: 'JSON Scenario',
-                                title: 'JSON Scenario',
-                                icon: <FileJson />,
-                                onClick: () =>
-                                  void runExport('JSON scenario', () =>
-                                    exportJson(
-                                      result as unknown as Record<string, unknown>,
-                                      'digital_twin_scenario.json'
-                                    )
-                                  ),
-                              },
-                              {
-                                id: 'export-pdf',
-                                label: 'PDF Report',
-                                title: 'PDF Report',
-                                icon: <FileText />,
-                                onClick: () =>
-                                  void runExport('PDF report', () =>
-                                    exportPdf(
-                                      `Digital Twin Cooling Report — ${result.place}`,
-                                      [
-                                        {
-                                          heading: 'Model-Estimated Scenario Impact',
-                                          rows: [
-                                            {
-                                              label: 'Baseline Mean LST (°C)',
-                                              value: result.baseline_mean_lst_c,
-                                            },
-                                            {
-                                              label: 'Proposed Mean LST (°C)',
-                                              value: result.proposed_mean_lst_c,
-                                            },
-                                            {
-                                              label: 'Mean Estimated Change (°C)',
-                                              value: result.mean_estimated_lst_change_c,
-                                            },
-                                            {
-                                              label: 'Median Estimated Change (°C)',
-                                              value: result.median_estimated_lst_change_c,
-                                            },
-                                            {
-                                              label: 'Max Estimated Change (°C)',
-                                              value: result.max_estimated_lst_change_c,
-                                            },
-                                            {
-                                              label: 'Analysed Samples',
-                                              value: result.analysed_sample_count,
-                                            },
-                                          ],
-                                        },
-                                        {
-                                          heading: 'Illustrative Budget (INR)',
-                                          rows: [
-                                            {
-                                              label: 'Trees Cost (INR)',
-                                              value: result.budget.trees_cost_inr,
-                                            },
-                                            {
-                                              label: 'Park Cost (INR)',
-                                              value: result.budget.park_cost_inr,
-                                            },
-                                            {
-                                              label: 'Water Cost (INR)',
-                                              value: result.budget.water_cost_inr,
-                                            },
-                                            {
-                                              label: 'Total Budget (INR)',
-                                              value: result.budget.total_budget_inr,
-                                            },
-                                          ],
-                                        },
-                                      ],
-                                      'digital_twin_report.pdf'
-                                    )
-                                  ),
-                              },
-                              {
-                                id: 'export-html-map',
-                                label: 'HTML Map',
-                                title: 'Interactive HTML Map',
-                                icon: <MapIcon />,
-                                onClick: () =>
-                                  void runExport('Interactive HTML map', () =>
-                                    exportMapHtml(
-                                      result.latitude,
-                                      result.longitude,
-                                      result.radius_km * 1000,
-                                      mapPoints,
-                                      'digital_twin_interactive_map.html'
-                                    )
-                                  ),
-                              },
-                            ] as GlassIconsItem[]
+                      <div className="flex flex-wrap justify-center gap-3 pt-1">
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('CSV spatial predictions', () =>
+                              exportCsv(
+                                result.spatial_points as unknown as Record<string, unknown>[],
+                                'digital_twin_spatial_predictions.csv'
+                              )
+                            )
                           }
-                          size={56}
-                          gap={48}
-                          columns={3}
-                          roundness={0.6}
-                          refraction={0.9}
-                          bevel={0.6}
-                          dispersion={0.6}
-                          frost={0.15}
-                          shine={0.85}
-                          tint="#dfdfdf"
-                          tintOpacity={0.06}
-                          iconColor="#ffffff"
-                          plate="none"
-                          hover="press"
-                          parallax={1}
-                          labels="always"
-                          intro={false}
-                          theme="dark"
-                        />
+                        >
+                          <FileSpreadsheet className="h-3.5 w-3.5 text-teal-400" />
+                          <span>Spatial CSV</span>
+                        </SpecularButton>
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('CSV intervention log', () =>
+                              exportCsv(
+                                result.intervention_log as unknown as Record<string, unknown>[],
+                                'digital_twin_intervention_log.csv'
+                              )
+                            )
+                          }
+                        >
+                          <ListOrdered className="h-3.5 w-3.5 text-teal-400" />
+                          <span>Log CSV</span>
+                        </SpecularButton>
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('CSV summary report', () =>
+                              exportCsv(
+                                [
+                                  {
+                                    scenario_id: result.scenario_id,
+                                    city: result.city,
+                                    place: result.place,
+                                    baseline_mean_lst_c: result.baseline_mean_lst_c,
+                                    proposed_mean_lst_c: result.proposed_mean_lst_c,
+                                    mean_change_c: result.mean_estimated_lst_change_c,
+                                    median_change_c: result.median_estimated_lst_change_c,
+                                    max_change_c: result.max_estimated_lst_change_c,
+                                    total_budget_inr: result.budget.total_budget_inr,
+                                  },
+                                ],
+                                'digital_twin_summary_report.csv'
+                              )
+                            )
+                          }
+                        >
+                          <FileBarChart className="h-3.5 w-3.5 text-teal-400" />
+                          <span>Report CSV</span>
+                        </SpecularButton>
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('JSON scenario', () =>
+                              exportJson(
+                                result as unknown as Record<string, unknown>,
+                                'digital_twin_scenario.json'
+                              )
+                            )
+                          }
+                        >
+                          <FileJson className="h-3.5 w-3.5 text-sky-400" />
+                          <span>JSON Scenario</span>
+                        </SpecularButton>
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('PDF report', () =>
+                              exportPdf(
+                                `Digital Twin Cooling Report — ${result.place}`,
+                                [
+                                  {
+                                    heading: 'Model-Estimated Scenario Impact',
+                                    rows: [
+                                      {
+                                        label: 'Baseline Mean LST (°C)',
+                                        value: result.baseline_mean_lst_c,
+                                      },
+                                      {
+                                        label: 'Proposed Mean LST (°C)',
+                                        value: result.proposed_mean_lst_c,
+                                      },
+                                      {
+                                        label: 'Mean Estimated Change (°C)',
+                                        value: result.mean_estimated_lst_change_c,
+                                      },
+                                      {
+                                        label: 'Median Estimated Change (°C)',
+                                        value: result.median_estimated_lst_change_c,
+                                      },
+                                      {
+                                        label: 'Max Estimated Change (°C)',
+                                        value: result.max_estimated_lst_change_c,
+                                      },
+                                      {
+                                        label: 'Analysed Samples',
+                                        value: result.analysed_sample_count,
+                                      },
+                                    ],
+                                  },
+                                  {
+                                    heading: 'Illustrative Budget (INR)',
+                                    rows: [
+                                      {
+                                        label: 'Trees Cost (INR)',
+                                        value: result.budget.trees_cost_inr,
+                                      },
+                                      {
+                                        label: 'Park Cost (INR)',
+                                        value: result.budget.park_cost_inr,
+                                      },
+                                      {
+                                        label: 'Water Cost (INR)',
+                                        value: result.budget.water_cost_inr,
+                                      },
+                                      {
+                                        label: 'Total Budget (INR)',
+                                        value: result.budget.total_budget_inr,
+                                      },
+                                    ],
+                                  },
+                                ],
+                                'digital_twin_report.pdf'
+                              )
+                            )
+                          }
+                        >
+                          <FileText className="h-3.5 w-3.5 text-red-400" />
+                          <span>PDF Report</span>
+                        </SpecularButton>
+                        <SpecularButton
+                          size="sm"
+                          radius={12}
+                          tint="#ffffff"
+                          tintOpacity={0.04}
+                          textColor="#f5f5f5"
+                          lineColor="#ffffff"
+                          baseColor="#525252"
+                          intensity={0.9}
+                          idleIntensity={0.3}
+                          onClick={() =>
+                            void runExport('Interactive HTML map', () =>
+                              exportMapHtml(
+                                result.latitude,
+                                result.longitude,
+                                result.radius_km * 1000,
+                                mapPoints,
+                                'digital_twin_interactive_map.html'
+                              )
+                            )
+                          }
+                        >
+                          <MapIcon className="h-3.5 w-3.5 text-orange-400" />
+                          <span>HTML Map</span>
+                        </SpecularButton>
                       </div>
                       {exportSuccess && <p className="text-xs text-teal-400">{exportSuccess}</p>}
                       {exportError && <p className="text-xs text-red-400">{exportError}</p>}

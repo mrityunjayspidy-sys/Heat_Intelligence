@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import BorderGlow from './reactbits/BorderGlow';
+import MagicBento from './reactbits/MagicBento';
 
 interface SidebarProps {
   title: string;
@@ -10,7 +10,7 @@ interface SidebarProps {
 
 export function Sidebar({ title, subtitle, children, bare = false }: SidebarProps) {
   const inner = (
-    <aside className={bare ? 'w-full' : 'w-full p-4'}>
+    <aside className="w-full">
       <div className="mb-4 border-b border-white/10 pb-3 text-center">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-white">{title}</h2>
         {subtitle && <p className="mt-1 text-xs text-zinc-400">{subtitle}</p>}
@@ -25,18 +25,21 @@ export function Sidebar({ title, subtitle, children, bare = false }: SidebarProp
 
   return (
     <div className="w-full lg:w-80 lg:shrink-0">
-      <BorderGlow
-        backgroundColor="#0d0d10"
-        borderRadius={16}
-        glowRadius={28}
-        glowIntensity={0.8}
-        edgeSensitivity={25}
-        fillOpacity={0.28}
-        glowColor="180 75 55"
-        colors={['#2dd4bf', '#38bdf8', '#f97316']}
-      >
-        {inner}
-      </BorderGlow>
+      <MagicBento
+        className="uhi-bento uhi-bento--padded uhi-bento--overflow"
+        columns={1}
+        gap={0}
+        radius={20}
+        glowColor="#2dd4bf"
+        enableBorderGlow
+        enableSpotlight
+        spotlightRadius={300}
+        clickEffect={false}
+        textAutoHide={false}
+        intro={false}
+        style={{ gridAutoRows: 'auto' }}
+        items={[{ id: title, content: inner }]}
+      />
     </div>
   );
 }

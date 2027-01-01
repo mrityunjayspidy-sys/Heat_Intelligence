@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { Navbar } from './components/Navbar';
-import GlassIcons from './components/reactbits/GlassIcons';
+import SpecularButton from './components/reactbits/SpecularButton';
 import SideRays from './components/reactbits/SideRays';
 import { useSetupStatus } from './hooks/useSetupStatus';
 import { About } from './pages/About';
@@ -24,35 +24,22 @@ function Footer() {
     <footer className="mt-8 border-t border-white/10 bg-black/70 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 py-5 text-center text-xs text-zinc-400 sm:px-6">
         <span>© 2027 - Mrityunjay . All Rights Reserved. Crafted with love &amp; code.</span>
-        <GlassIcons
-          items={[
-            {
-              id: 'about-info',
-              label: 'About',
-              title: 'About the project',
-              onClick: () => navigate('/about'),
-              icon: <Info className="h-4 w-4" />,
-            },
-          ]}
-          size={36}
-          gap={0}
-          columns={1}
-          roundness={0.6}
-          refraction={0.9}
-          bevel={0.6}
-          dispersion={0.6}
-          frost={0.15}
-          shine={0.85}
-          tint="#dfdfdf"
-          tintOpacity={0.06}
-          iconColor="#ffffff"
-          plate="none"
-          hover="press"
-          parallax={1}
-          labels="hover"
-          intro={false}
-          theme="dark"
-        />
+        <SpecularButton
+          size="icon"
+          radius={999}
+          tint="#ffffff"
+          tintOpacity={0.04}
+          textColor="#f5f5f5"
+          lineColor="#ffffff"
+          baseColor="#525252"
+          intensity={0.95}
+          idleIntensity={0.35}
+          title="About the project"
+          aria-label="About the project"
+          onClick={() => navigate('/about')}
+        >
+          <Info className="h-4 w-4" />
+        </SpecularButton>
       </div>
     </footer>
   );
