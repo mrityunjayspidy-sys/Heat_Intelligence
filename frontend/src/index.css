@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Roboto Flex', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.leaflet-container {
+  background: #0a0a0c;
+  font-family: 'Roboto Flex', system-ui, -apple-system, sans-serif;
+}
+
+/* Override MagicBento surface tokens to pure sleek black & white */
+.uhi-bento {
+  --mb-surface: linear-gradient(180deg, rgba(16, 16, 19, 0.94) 0%, rgba(8, 8, 10, 0.96) 100%) !important;
+  --mb-edge: rgba(255, 255, 255, 0.12) !important;
+  --mb-highlight: rgba(255, 255, 255, 0.08) !important;
+  --mb-shadow: 0 20px 42px -24px rgba(0, 0, 0, 0.95), 0 8px 18px -12px rgba(0, 0, 0, 0.85) !important;
+  --mb-ink: #ffffff !important;
+  --mb-muted: rgba(255, 255, 255, 0.72) !important;
+  --mb-spot-alpha: 0.03 !important;
+  --mb-glow-alpha: 0.24 !important;
+}
+
+.uhi-bento--tight .magic-bento__content {
+  padding: 0;
+  gap: 0;
+}
+
+.uhi-bento--padded .magic-bento__content {
+  padding: 18px;
+  gap: 10px;
+}
+
+.uhi-bento--overflow .magic-bento__card {
+  overflow: visible;
+}
+
+.uhi-bento--overflow .magic-bento__light,
+.uhi-bento--overflow .magic-bento__rim,
+.uhi-bento--overflow .magic-bento__border {
+  border-radius: var(--mb-radius);
+}
+
+.uhi-bento .magic-bento__card {
+  cursor: default;
+}
+
+.uhi-bento .magic-bento__card[data-clickable] {
+  cursor: pointer;
+}

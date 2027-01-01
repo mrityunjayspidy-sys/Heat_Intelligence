@@ -1,0 +1,5 @@
+Place your trained XGBoost model file here as:
+XGBoost_TamilNadu.pkl
+
+Optional reference notebook:
+urban_heat_project.ipynb

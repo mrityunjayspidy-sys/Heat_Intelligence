@@ -1,0 +1,213 @@
+.pin-cluster {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  height: 282px;
+  width: 100%;
+  max-width: 354px;
+  user-select: none;
+  overflow: hidden;
+  border-radius: 20px;
+  font-family: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 5px 16px rgba(0, 0, 0, 0.45);
+}
+
+.pin-cluster.uhi-pin-cluster {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.pin-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.pin-orbit {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 500;
+}
+
+.pin-cluster.uhi-pin-cluster .pin-orbit {
+  top: 120px;
+  left: auto;
+  right: 118px;
+}
+
+.pin-trigger {
+  position: absolute;
+  z-index: 504;
+  display: grid;
+  place-items: center;
+  translate: -50% -50%;
+  cursor: pointer;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 0;
+  color: inherit;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.55),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+  outline-offset: 2px;
+}
+
+.pin-trigger:disabled {
+  cursor: not-allowed;
+}
+
+.pin-trigger:focus-visible {
+  outline: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.pin-content {
+  pointer-events: none;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pin-chip {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  color: #111113;
+}
+
+.pin-stack {
+  display: flex;
+  padding-left: 9px;
+}
+
+.pin-disc {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-left: -9px;
+  place-items: center;
+  border-radius: 999px;
+  color: #111113;
+}
+
+.pin-count {
+  padding-right: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.pin-arm {
+  pointer-events: none;
+  position: absolute;
+  height: 2px;
+  transform-origin: left;
+  translate: 0 -50%;
+  z-index: 501;
+}
+
+.pin-point {
+  position: absolute;
+  display: grid;
+  translate: -50% -50%;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  color: #111113;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  outline-offset: 2px;
+}
+
+.pin-point:disabled {
+  cursor: not-allowed;
+}
+
+.pin-point:focus-visible {
+  outline: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.pin-check {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.pin-next {
+  position: absolute;
+  top: 12px;
+  left: 52px;
+  z-index: 505;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: inherit;
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.pin-details {
+  pointer-events: none;
+  position: absolute;
+  z-index: 505;
+  bottom: 46px;
+  right: 12px;
+  box-sizing: border-box;
+  display: flex;
+  min-width: 240px;
+  max-width: calc(100% - 24px);
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 9px 11px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.pin-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.pin-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pin-info {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  opacity: 0.78;
+}
