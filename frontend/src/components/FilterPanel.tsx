@@ -1,3 +1,4 @@
+import { ArrowNumberInput } from './ArrowNumberInput';
 import GlideSelect from './reactbits/GlideSelect';
 import { SEASON_LABELS } from '../utils/constants';
 
@@ -73,14 +74,18 @@ export function FilterPanel({
         <label className="block text-xs font-medium text-slate-300">
           Minimum LST (°C) {minLst !== undefined ? `— ${minLst}°C` : ''}
         </label>
-        <input
-          type="number"
-          step="0.5"
-          placeholder="e.g. 35"
-          value={minLst ?? ''}
-          onChange={(e) => onMinLstChange(e.target.value === '' ? undefined : Number(e.target.value))}
-          className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-white/50 focus:outline-none"
-        />
+        <div className="mt-1">
+          <ArrowNumberInput
+            step={0.5}
+            placeholder="e.g. 35"
+            value={minLst ?? ''}
+            onChange={(n) => onMinLstChange(n)}
+            onRawChange={(raw) => {
+              if (raw === '') onMinLstChange(undefined);
+            }}
+            className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-white/50 focus:outline-none"
+          />
+        </div>
       </div>
     </div>
   );

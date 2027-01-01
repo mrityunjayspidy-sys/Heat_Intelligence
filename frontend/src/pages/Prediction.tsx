@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Cpu, Layers as LayersIcon, Loader2, MapPin } from 'lucide-react';
+import { ArrowNumberInput } from '../components/ArrowNumberInput';
 import { ChartPanel } from '../components/ChartPanel';
 import { ExportPanel } from '../components/ExportPanel';
 import { EmptyState, LoadingState, SetupWarningBanner } from '../components/LoadingState';
@@ -418,23 +419,25 @@ export function Prediction({ status }: PredictionProps) {
                       <div className="grid grid-cols-2 gap-2.5">
                         <div>
                           <label className="block text-xs text-zinc-300">Latitude</label>
-                          <input
-                            type="number"
-                            step="0.0001"
-                            value={lat}
-                            onChange={(e) => setLat(Number(e.target.value))}
-                            className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                          />
+                          <div className="mt-1">
+                            <ArrowNumberInput
+                              step={0.0001}
+                              value={lat}
+                              onChange={setLat}
+                              className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                            />
+                          </div>
                         </div>
                         <div>
                           <label className="block text-xs text-zinc-300">Longitude</label>
-                          <input
-                            type="number"
-                            step="0.0001"
-                            value={lon}
-                            onChange={(e) => setLon(Number(e.target.value))}
-                            className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                          />
+                          <div className="mt-1">
+                            <ArrowNumberInput
+                              step={0.0001}
+                              value={lon}
+                              onChange={setLon}
+                              className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -701,15 +704,14 @@ export function Prediction({ status }: PredictionProps) {
                     {(['NDVI', 'NDBI', 'NDWI', 'Elevation', 'BuiltUp'] as const).map((field) => (
                       <div key={field}>
                         <label className="block text-xs text-zinc-300">{field}</label>
-                        <input
-                          type="number"
-                          step={field === 'Elevation' ? '1' : '0.01'}
-                          value={manualForm[field]}
-                          onChange={(e) =>
-                            setManualForm((p) => ({ ...p, [field]: Number(e.target.value) }))
-                          }
-                          className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                        />
+                        <div className="mt-1">
+                          <ArrowNumberInput
+                            step={field === 'Elevation' ? 1 : 0.01}
+                            value={manualForm[field]}
+                            onChange={(v) => setManualForm((p) => ({ ...p, [field]: v }))}
+                            className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                          />
+                        </div>
                       </div>
                     ))}
                     <div>
@@ -735,14 +737,14 @@ export function Prediction({ status }: PredictionProps) {
                     </div>
                     <div>
                       <label className="block text-xs text-zinc-300">Year</label>
-                      <input
-                        type="number"
-                        value={manualForm.Year}
-                        onChange={(e) =>
-                          setManualForm((p) => ({ ...p, Year: Number(e.target.value) }))
-                        }
-                        className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                      />
+                      <div className="mt-1">
+                        <ArrowNumberInput
+                          step={1}
+                          value={manualForm.Year}
+                          onChange={(v) => setManualForm((p) => ({ ...p, Year: v }))}
+                          className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                        />
+                      </div>
                     </div>
                     <div>
                       <label className="mb-1 block text-xs text-zinc-300">SeasonCode</label>
@@ -768,27 +770,25 @@ export function Prediction({ status }: PredictionProps) {
                     </div>
                     <div>
                       <label className="block text-xs text-zinc-300">Longitude</label>
-                      <input
-                        type="number"
-                        step="0.0001"
-                        value={manualForm.Longitude}
-                        onChange={(e) =>
-                          setManualForm((p) => ({ ...p, Longitude: Number(e.target.value) }))
-                        }
-                        className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                      />
+                      <div className="mt-1">
+                        <ArrowNumberInput
+                          step={0.0001}
+                          value={manualForm.Longitude}
+                          onChange={(v) => setManualForm((p) => ({ ...p, Longitude: v }))}
+                          className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                        />
+                      </div>
                     </div>
                     <div>
                       <label className="block text-xs text-zinc-300">Latitude</label>
-                      <input
-                        type="number"
-                        step="0.0001"
-                        value={manualForm.Latitude}
-                        onChange={(e) =>
-                          setManualForm((p) => ({ ...p, Latitude: Number(e.target.value) }))
-                        }
-                        className="mt-1 w-full rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
-                      />
+                      <div className="mt-1">
+                        <ArrowNumberInput
+                          step={0.0001}
+                          value={manualForm.Latitude}
+                          onChange={(v) => setManualForm((p) => ({ ...p, Latitude: v }))}
+                          className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-sm text-white focus:border-white/50 focus:outline-none"
+                        />
+                      </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-center gap-5 pt-2 sm:col-span-2 md:col-span-5">
@@ -815,7 +815,7 @@ export function Prediction({ status }: PredictionProps) {
                         </span>
                       </SpecularButton>
                       {manualResult && (
-                        <div className="rounded-xl border border-orange-500/35 bg-orange-500/10 px-4 py-2 text-sm text-orange-200">
+                        <div className="rounded-xl border border-white/15 bg-zinc-950 px-4 py-2 text-sm text-zinc-200">
                           <strong>Model Prediction:</strong> {manualResult.predicted_lst_c.toFixed(2)}{' '}
                           °C (LST_C)
                         </div>

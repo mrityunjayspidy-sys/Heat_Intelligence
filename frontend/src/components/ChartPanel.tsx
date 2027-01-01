@@ -46,6 +46,7 @@ export function ChartPanel({
               label={{ value: yLabel, angle: -90, position: 'insideLeft', fill: '#a1a1aa', fontSize: 11 }}
             />
             <Tooltip
+              cursor={{ fill: 'rgba(255, 255, 255, 0.06)' }}
               contentStyle={{
                 backgroundColor: '#09090b',
                 borderColor: '#3f3f46',

@@ -16,10 +16,10 @@ interface TemperatureCardProps {
 }
 
 const ACCENT_MAP = {
-  amber: 'border-orange-500/35 bg-orange-500/10 text-orange-300',
-  sky: 'border-sky-500/35 bg-sky-500/10 text-sky-300',
-  emerald: 'border-teal-500/35 bg-teal-500/10 text-teal-300',
-  rose: 'border-red-500/35 bg-red-500/10 text-red-300',
+  amber: 'border-white/15 bg-zinc-950 text-zinc-200',
+  sky: 'border-white/15 bg-zinc-950 text-zinc-200',
+  emerald: 'border-white/15 bg-zinc-950 text-zinc-200',
+  rose: 'border-white/15 bg-zinc-950 text-zinc-200',
 };
 
 const GLOW_HEX = {

@@ -1,6 +1,10 @@
 import { PredictionInput } from '../types';
 
-export const TAMIL_NADU_CENTER: [number, number] = [11.1271, 78.6569];
+export const TAMIL_NADU_CENTER: [number, number] = [10.85, 78.35];
+export const TAMIL_NADU_BOUNDS: [[number, number], [number, number]] = [
+  [8.02, 76.18],
+  [13.58, 80.38],
+];
 
 export const SEASON_LABELS: Record<number, string> = {
   1: 'Winter (Jan–Feb)',

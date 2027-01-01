@@ -26,8 +26,8 @@ body {
   --mb-shadow: 0 20px 42px -24px rgba(0, 0, 0, 0.95), 0 8px 18px -12px rgba(0, 0, 0, 0.85) !important;
   --mb-ink: #ffffff !important;
   --mb-muted: rgba(255, 255, 255, 0.72) !important;
-  --mb-spot-alpha: 0.03 !important;
-  --mb-glow-alpha: 0.24 !important;
+  --mb-spot-alpha: 0.02 !important;
+  --mb-glow-alpha: 0.16 !important;
 }
 
 .uhi-bento--tight .magic-bento__content {
@@ -56,4 +56,16 @@ body {
 
 .uhi-bento .magic-bento__card[data-clickable] {
   cursor: pointer;
+}
+
+/* Hide native browser grey box spinners on number inputs */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

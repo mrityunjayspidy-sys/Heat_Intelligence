@@ -10,8 +10,11 @@ import {
 import { SetupWarningBanner } from '../components/LoadingState';
 import { MapView } from '../components/MapView';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
+import FoldText from '../components/reactbits/FoldText';
 import MagicBento from '../components/reactbits/MagicBento';
+import Magnet from '../components/reactbits/Magnet';
 import SpecularButton from '../components/reactbits/SpecularButton';
+import TextType from '../components/reactbits/TextType';
 import VariableProximity from '../components/reactbits/VariableProximity';
 import { SetupStatus } from '../types';
 import { CITY_COORDINATE_PRESETS, TAMIL_NADU_CENTER } from '../utils/constants';
@@ -49,67 +52,95 @@ export function Home({ status }: HomeProps) {
                 id: 'hero',
                 content: (
                   <section className="relative flex flex-col items-center justify-center px-4 py-10 text-center sm:px-10 sm:py-14 lg:py-16">
-                    <div className="mx-auto flex max-w-3xl flex-col items-center space-y-5">
-                      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-                        Understanding Urban Heat. Designing Cooler Cities
+                    <div className="mx-auto flex max-w-4xl flex-col items-center space-y-5">
+                      <h2 className="text-center tracking-tight text-white">
+                        <FoldText
+                          text="SEE THE HEAT. SHAPE THE FUTURE."
+                          foldStyle="paper"
+                          splitBy="char"
+                          hinge="top"
+                          trigger="mount"
+                          foldAngle={92}
+                          duration={0.65}
+                          stagger={0.032}
+                          staggerFrom="start"
+                          ease="power3.out"
+                          hoverRefold={true}
+                          refoldRadius={140}
+                          refoldAngle={42}
+                          perspective={700}
+                          creaseShading={0.55}
+                          fontSize="clamp(1.85rem, 4.2vw, 3.1rem)"
+                          fontWeight={800}
+                          color="#ffffff"
+                          style={{ lineHeight: 1.08, letterSpacing: '-0.02em' }}
+                        />
                       </h2>
 
-                      <p className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-                        <VariableProximity
-                          label="Satellite-driven LST prediction and cooling scenario simulation across Tamil Nadu."
-                          fromFontVariationSettings="'wght' 350, 'opsz' 14"
-                          toFontVariationSettings="'wght' 850, 'opsz' 40"
-                          containerRef={heroRef}
-                          radius={110}
-                          falloff="gaussian"
-                          fromColor="#d4d4d8"
-                          toColor="#ffffff"
+                      <h3 className="min-h-[1.4em] text-lg font-medium tracking-tight text-zinc-200 sm:text-xl">
+                        <TextType
+                          as="span"
+                          text="Building Cooler Cities with AI."
+                          typingSpeed={28}
+                          initialDelay={1550}
+                          loop={false}
+                          typeEffect="fade"
+                          showCursor={false}
+                          mistakes={0}
                         />
+                      </h3>
+
+                      <p className="max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+                        Predict urban heat, identify hotspots, and explore cooling solutions across
+                        Tamil Nadu using satellite data and machine learning.
                       </p>
 
-                      <div className="flex items-center justify-center gap-2 text-xs text-amber-300">
-                        <Info className="h-4 w-4 shrink-0" />
-                        <VariableProximity
-                          label="Radiometric Land Surface Temperature (LST, °C) — not air temperature."
-                          fromFontVariationSettings="'wght' 400, 'opsz' 10"
-                          toFontVariationSettings="'wght' 800, 'opsz' 24"
-                          containerRef={heroRef}
-                          radius={90}
-                          falloff="linear"
-                        />
+                      <p className="text-sm font-semibold tracking-wide text-white sm:text-base">
+                        Map the Heat. Predict the Future. Create Cooler Cities.
+                      </p>
+
+                      <div className="flex items-center justify-center gap-2 text-xs italic text-zinc-400">
+                        <Info className="h-4 w-4 shrink-0 text-zinc-400" />
+                        <span>Land Surface Temperature (LST, °C) — not air temperature.</span>
                       </div>
 
                       <div className="flex flex-wrap justify-center gap-4 pt-2">
-                        <SpecularButton
-                          size="md"
-                          radius={16}
-                          tint="#ffffff"
-                          tintOpacity={0.05}
-                          textColor="#f5f5f5"
-                          lineColor="#ffffff"
-                          baseColor="#525252"
-                          intensity={1}
-                          idleIntensity={0.35}
-                          onClick={() => navigate('/prediction')}
-                        >
-                          <Thermometer className="h-4 w-4 text-orange-400" />
-                          <span>Explore Prediction</span>
-                        </SpecularButton>
-                        <SpecularButton
-                          size="md"
-                          radius={16}
-                          tint="#ffffff"
-                          tintOpacity={0.04}
-                          textColor="#f5f5f5"
-                          lineColor="#ffffff"
-                          baseColor="#525252"
-                          intensity={1}
-                          idleIntensity={0.35}
-                          onClick={() => navigate('/digital-twin')}
-                        >
-                          <Layers className="h-4 w-4 text-teal-400" />
-                          <span>Launch Digital Twin</span>
-                        </SpecularButton>
+                        <Magnet padding={90} magnetStrength={2.2} maxOffset={18} tilt={6} scale={1.03}>
+                          <SpecularButton
+                            size="md"
+                            radius={16}
+                            tint="#ffffff"
+                            tintOpacity={0.04}
+                            textColor="#f5f5f5"
+                            lineColor="#ffffff"
+                            baseColor="#525252"
+                            intensity={0.55}
+                            idleIntensity={0.18}
+                            glow={0.45}
+                            onClick={() => navigate('/prediction')}
+                          >
+                            <Thermometer className="h-4 w-4 text-orange-400" />
+                            <span>Explore Prediction</span>
+                          </SpecularButton>
+                        </Magnet>
+                        <Magnet padding={90} magnetStrength={2.2} maxOffset={18} tilt={6} scale={1.03}>
+                          <SpecularButton
+                            size="md"
+                            radius={16}
+                            tint="#ffffff"
+                            tintOpacity={0.04}
+                            textColor="#f5f5f5"
+                            lineColor="#ffffff"
+                            baseColor="#525252"
+                            intensity={0.55}
+                            idleIntensity={0.18}
+                            glow={0.45}
+                            onClick={() => navigate('/digital-twin')}
+                          >
+                            <Layers className="h-4 w-4 text-teal-400" />
+                            <span>Launch Digital Twin</span>
+                          </SpecularButton>
+                        </Magnet>
                       </div>
                     </div>
                   </section>
@@ -253,7 +284,16 @@ export function Home({ status }: HomeProps) {
               {
                 id: 'study-map',
                 colSpan: 2,
-                content: <MapView bare center={TAMIL_NADU_CENTER} zoom={7} heightClass="h-[320px]" />,
+                content: (
+                  <MapView
+                    bare
+                    fitTamilNadu
+                    showCityMarkers
+                    center={TAMIL_NADU_CENTER}
+                    zoom={7}
+                    heightClass="h-[380px]"
+                  />
+                ),
               },
             ]}
           />

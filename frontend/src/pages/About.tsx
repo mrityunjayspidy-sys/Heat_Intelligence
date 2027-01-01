@@ -62,7 +62,7 @@ export function About({ status }: AboutProps) {
       <AnimatedContent trigger="mount" distance={28} duration={0.65} ease="power3.out">
         <div className="flex flex-col items-center gap-3 text-center">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-950 text-white">
-            <Info className="h-5 w-5 text-amber-300" />
+            <Info className="h-5 w-5 text-zinc-200" />
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-white">
             <VariableProximity
@@ -209,7 +209,7 @@ export function About({ status }: AboutProps) {
                 content: (
                   <div className="flex h-full flex-col items-center justify-center space-y-2.5 p-1 text-center">
                     <Icon className="h-5 w-5 text-white" />
-                    <span className="text-[11px] font-bold tracking-wider text-amber-300">
+                    <span className="text-[11px] font-bold tracking-wider text-zinc-400">
                       STAGE {stage.step}
                     </span>
                     <h4 className="text-sm font-semibold text-white">{stage.title}</h4>

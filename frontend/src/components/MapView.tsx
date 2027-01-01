@@ -5,13 +5,20 @@ import {
   MapContainer,
   Popup,
   TileLayer,
+  Tooltip as LeafletTooltip,
   useMap,
   useMapEvents,
 } from 'react-leaflet';
 import { Flame, Thermometer } from 'lucide-react';
 import PinCluster, { ClusterPin } from './reactbits/PinCluster';
 import { SpatialPoint } from '../types';
-import { DW_CLASS_LABELS, SEASON_LABELS, TAMIL_NADU_CENTER } from '../utils/constants';
+import {
+  CITY_COORDINATE_PRESETS,
+  DW_CLASS_LABELS,
+  SEASON_LABELS,
+  TAMIL_NADU_BOUNDS,
+  TAMIL_NADU_CENTER,
+} from '../utils/constants';
 
 export type MapLayerType =
   | 'actual_lst'
@@ -34,13 +41,28 @@ interface MapViewProps {
   onSelectCoordinates?: (lat: number, lon: number) => void;
   heightClass?: string;
   bare?: boolean;
+  fitTamilNadu?: boolean;
+  showCityMarkers?: boolean;
 }
 
-function RecenterMap({ center, zoom }: { center: [number, number]; zoom: number }) {
+function RecenterMap({
+  center,
+  zoom,
+  fitTamilNadu,
+}: {
+  center: [number, number];
+  zoom: number;
+  fitTamilNadu?: boolean;
+}) {
   const map = useMap();
   useEffect(() => {
-    map.setView(center, zoom, { animate: true });
-  }, [center, zoom, map]);
+    if (fitTamilNadu) {
+      map.fitBounds(TAMIL_NADU_BOUNDS, { padding: [14, 14], animate: false });
+      map.setMinZoom(Math.max(6, map.getZoom()));
+    } else {
+      map.setView(center, zoom, { animate: true });
+    }
+  }, [center, zoom, fitTamilNadu, map]);
   return null;
 }
 
@@ -212,6 +234,8 @@ export function MapView({
   onSelectCoordinates,
   heightClass = 'h-[440px]',
   bare = false,
+  fitTamilNadu = false,
+  showCityMarkers = false,
 }: MapViewProps) {
   const [selectedPinId, setSelectedPinId] = useState<string | undefined>(undefined);
   const [panTarget, setPanTarget] = useState<[number, number] | null>(null);
@@ -282,14 +306,42 @@ export function MapView({
         showDetails
         ariaLabel="Temperature sample cluster"
       >
-        <MapContainer center={center} zoom={zoom} className="h-full w-full" scrollWheelZoom>
-          <RecenterMap center={center} zoom={zoom} />
+        <MapContainer
+          center={center}
+          zoom={zoom}
+          minZoom={7}
+          maxZoom={16}
+          maxBounds={TAMIL_NADU_BOUNDS}
+          maxBoundsViscosity={1.0}
+          className="h-full w-full"
+          scrollWheelZoom
+        >
+          <RecenterMap center={center} zoom={zoom} fitTamilNadu={fitTamilNadu} />
           <PanToPoint target={panTarget} />
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           <MapClickHandler onSelect={onSelectCoordinates} />
+
+          {showCityMarkers &&
+            CITY_COORDINATE_PRESETS.map((city) => (
+              <CircleMarker
+                key={city.name}
+                center={[city.lat, city.lon]}
+                radius={5}
+                pathOptions={{
+                  color: '#ffffff',
+                  fillColor: '#000000',
+                  fillOpacity: 0.9,
+                  weight: 2,
+                }}
+              >
+                <LeafletTooltip permanent direction="right" offset={[6, 0]}>
+                  <span className="text-[10px] font-semibold text-zinc-900">{city.name}</span>
+                </LeafletTooltip>
+              </CircleMarker>
+            ))}
 
           {points.map((pt, idx) => {
             const color = pointColor(pt, activeLayer);
@@ -382,12 +434,16 @@ export function MapView({
         </MapContainer>
       </PinCluster>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[510] rounded-lg border border-white/15 bg-black/85 px-3 py-1.5 text-[11px] text-white backdrop-blur">
-        {renderLegend(activeLayer)}
-        {onSelectCoordinates && (
-          <span className="ml-2 text-sky-300">· Click map to set location</span>
-        )}
-      </div>
+      {(points.length > 0 || onSelectCoordinates) && (
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[510] rounded-lg border border-white/15 bg-black/85 px-3 py-1.5 text-[11px] text-white backdrop-blur">
+          {points.length > 0 && renderLegend(activeLayer)}
+          {onSelectCoordinates && (
+            <span className={points.length > 0 ? 'ml-2 text-zinc-300' : 'text-zinc-300'}>
+              {points.length > 0 ? '· ' : ''}Click map to set location
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

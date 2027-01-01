@@ -19,6 +19,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { ArrowNumberInput } from '../components/ArrowNumberInput';
 import { ChartPanel } from '../components/ChartPanel';
 import { EmptyState, LoadingState, SetupWarningBanner } from '../components/LoadingState';
 import { MapLayerType, MapView } from '../components/MapView';
@@ -287,23 +288,25 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                         <div className="grid grid-cols-2 gap-2">
                           <div>
                             <label className="block text-[11px] text-zinc-400">Latitude</label>
-                            <input
-                              type="number"
-                              step="0.0001"
-                              value={lat}
-                              onChange={(e) => setLat(Number(e.target.value))}
-                              className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
-                            />
+                            <div className="mt-0.5">
+                              <ArrowNumberInput
+                                step={0.0001}
+                                value={lat}
+                                onChange={setLat}
+                                className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                              />
+                            </div>
                           </div>
                           <div>
                             <label className="block text-[11px] text-zinc-400">Longitude</label>
-                            <input
-                              type="number"
-                              step="0.0001"
-                              value={lon}
-                              onChange={(e) => setLon(Number(e.target.value))}
-                              className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
-                            />
+                            <div className="mt-0.5">
+                              <ArrowNumberInput
+                                step={0.0001}
+                                value={lon}
+                                onChange={setLon}
+                                className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                              />
+                            </div>
                           </div>
                         </div>
                         <ScrubField
@@ -407,27 +410,31 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                               <label className="block text-[11px] text-zinc-400">
                                 Number of Trees
                               </label>
-                              <input
-                                type="number"
-                                min="1"
-                                value={formTreeCount}
-                                onChange={(e) => setFormTreeCount(Number(e.target.value))}
-                                className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white"
-                              />
+                              <div className="mt-0.5">
+                                <ArrowNumberInput
+                                  min={1}
+                                  step={10}
+                                  value={formTreeCount}
+                                  onChange={setFormTreeCount}
+                                  className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                                />
+                              </div>
                             </div>
                             <div>
                               <label className="block text-[11px] text-zinc-400">
                                 Canopy / Tree (m²)
                               </label>
-                              <input
-                                type="number"
-                                min="1"
-                                value={formCanopyPerTree}
-                                onChange={(e) => setFormCanopyPerTree(Number(e.target.value))}
-                                className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white"
-                              />
+                              <div className="mt-0.5">
+                                <ArrowNumberInput
+                                  min={1}
+                                  step={1}
+                                  value={formCanopyPerTree}
+                                  onChange={setFormCanopyPerTree}
+                                  className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                                />
+                              </div>
                             </div>
-                            <div className="col-span-2 text-center text-[11px] text-teal-300">
+                            <div className="col-span-2 text-center text-[11px] text-zinc-300">
                               Total Canopy Area: {(formTreeCount * formCanopyPerTree).toLocaleString()} m²
                             </div>
                           </div>
@@ -436,13 +443,15 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                             <label className="block text-[11px] text-zinc-400">
                               Proposed Area (m²)
                             </label>
-                            <input
-                              type="number"
-                              min="10"
-                              value={formAreaSqm}
-                              onChange={(e) => setFormAreaSqm(Number(e.target.value))}
-                              className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white"
-                            />
+                            <div className="mt-0.5">
+                              <ArrowNumberInput
+                                min={10}
+                                step={100}
+                                value={formAreaSqm}
+                                onChange={setFormAreaSqm}
+                                className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                              />
+                            </div>
                           </div>
                         )}
 
@@ -450,13 +459,15 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                           <label className="block text-[11px] text-zinc-400">
                             Illustrative Cost ({formEntity === 'trees' ? '₹ / tree' : '₹ / m²'})
                           </label>
-                          <input
-                            type="number"
-                            min="0"
-                            value={formUnitCost}
-                            onChange={(e) => setFormUnitCost(Number(e.target.value))}
-                            className="mt-0.5 w-full rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white"
-                          />
+                          <div className="mt-0.5">
+                            <ArrowNumberInput
+                              min={0}
+                              step={50}
+                              value={formUnitCost}
+                              onChange={setFormUnitCost}
+                              className="rounded-lg border border-white/15 bg-zinc-950 px-2 py-1 text-xs text-white focus:border-white/50 focus:outline-none"
+                            />
+                          </div>
                         </div>
 
                         <div className="flex flex-wrap justify-center gap-2.5 pt-2">
@@ -651,7 +662,7 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                           <Wallet className="h-3.5 w-3.5 text-orange-400" />
                           C. Budget Calculator
                         </div>
-                        <span className="text-[10px] text-amber-300">Illustrative Assumptions</span>
+                        <span className="text-[10px] text-zinc-400">Illustrative Assumptions</span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div className="rounded-xl border border-white/10 bg-zinc-950 p-2.5">
@@ -672,8 +683,8 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                             ₹{liveBudget.water.toLocaleString('en-IN')}
                           </div>
                         </div>
-                        <div className="rounded-xl border border-teal-500/35 bg-teal-500/10 p-2.5">
-                          <div className="text-teal-300">Total Estimated Budget</div>
+                        <div className="rounded-xl border border-white/20 bg-zinc-950 p-2.5">
+                          <div className="text-zinc-300">Total Estimated Budget</div>
                           <div className="mt-0.5 font-bold text-white">
                             ₹{liveBudget.total.toLocaleString('en-IN')}
                           </div>
@@ -808,14 +819,14 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                   falloff="gaussian"
                 />
               </h3>
-              <span className="rounded-full border border-teal-500/35 bg-teal-500/10 px-3 py-0.5 text-xs font-medium text-teal-300">
+              <span className="rounded-full border border-white/15 bg-zinc-950 px-3 py-0.5 text-xs font-medium text-zinc-200">
                 {result.impact_label}
               </span>
             </div>
 
             {result.ood_warnings.length > 0 && (
-              <div className="rounded-xl border border-orange-500/40 bg-zinc-950 p-3 text-center text-xs text-orange-200">
-                <div className="flex items-center justify-center gap-1.5 font-semibold text-orange-300">
+              <div className="rounded-xl border border-white/15 bg-zinc-950 p-3 text-center text-xs text-zinc-200">
+                <div className="flex items-center justify-center gap-1.5 font-semibold text-white">
                   <AlertCircle className="h-4 w-4" />
                   Out-of-Distribution / Coverage Warnings
                 </div>
