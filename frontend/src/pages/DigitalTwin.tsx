@@ -1,14 +1,23 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Delete02Icon } from '@hugeicons/core-free-icons';
 import {
   AlertCircle,
+  Check,
   Edit3,
+  FileBarChart,
+  FileJson,
+  FileSpreadsheet,
+  FileText,
   Layers,
+  ListOrdered,
+  Loader2,
+  Map as MapIcon,
   MapPin,
   Plus,
   Sparkles,
   Wallet,
+  X,
 } from 'lucide-react';
 import { ChartPanel } from '../components/ChartPanel';
 import { EmptyState, LoadingState, SetupWarningBanner } from '../components/LoadingState';
@@ -16,6 +25,7 @@ import { MapLayerType, MapView } from '../components/MapView';
 import { Sidebar } from '../components/Sidebar';
 import { TemperatureCard } from '../components/TemperatureCard';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
+import GlassIcons, { GlassIconsItem } from '../components/reactbits/GlassIcons';
 import GlideSelect from '../components/reactbits/GlideSelect';
 import MagicBento from '../components/reactbits/MagicBento';
 import RubberSegment from '../components/reactbits/RubberSegment';
@@ -65,6 +75,7 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
   ]);
 
   const [editingId, setEditingId] = useState<string | null>(null);
+  const interventionFormRef = useRef<HTMLFormElement>(null);
   const [formEntity, setFormEntity] = useState<InterventionEntityType>('trees');
   const [formLabel, setFormLabel] = useState<string>('New Cooling Intervention');
   const [formTreeCount, setFormTreeCount] = useState<number>(500);
@@ -356,6 +367,7 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                       </div>
 
                       <form
+                        ref={interventionFormRef}
                         onSubmit={handleSaveIntervention}
                         className="space-y-2.5 border-b border-white/10 pb-4"
                       >
@@ -447,37 +459,81 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                           />
                         </div>
 
-                        <div className="flex gap-2">
-                          <button
-                            type="submit"
-                            className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-700"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                            <span>{editingId ? 'Update' : 'Add Entry'}</span>
-                          </button>
-                          {editingId && (
-                            <button
-                              type="button"
-                              onClick={() => setEditingId(null)}
-                              className="rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-zinc-300"
-                            >
-                              Cancel
-                            </button>
-                          )}
+                        <div className="pt-2 pb-6">
+                          <GlassIcons
+                            items={[
+                              {
+                                id: 'save-intervention',
+                                label: editingId ? 'Update' : 'Add Entry',
+                                onClick: () => interventionFormRef.current?.requestSubmit(),
+                                icon: editingId ? <Check /> : <Plus />,
+                              },
+                              ...(editingId
+                                ? [
+                                    {
+                                      id: 'cancel-edit',
+                                      label: 'Cancel',
+                                      onClick: () => setEditingId(null),
+                                      icon: <X />,
+                                    },
+                                  ]
+                                : []),
+                            ]}
+                            size={44}
+                            gap={36}
+                            columns={editingId ? 2 : 1}
+                            roundness={0.6}
+                            refraction={0.9}
+                            bevel={0.6}
+                            dispersion={0.6}
+                            frost={0.15}
+                            shine={0.85}
+                            tint="#dfdfdf"
+                            tintOpacity={0.06}
+                            iconColor="#ffffff"
+                            plate="none"
+                            hover="press"
+                            parallax={1}
+                            labels="always"
+                            intro={false}
+                            theme="dark"
+                          />
                         </div>
                       </form>
 
-                      <button
-                        type="button"
-                        onClick={handleRunSimulation}
-                        disabled={
-                          loading || !modelReady || !datasetReady || interventions.length === 0
-                        }
-                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-xs font-bold tracking-wide text-black hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Sparkles className="h-4 w-4" />
-                        <span>{loading ? 'SIMULATING...' : 'RUN DIGITAL TWIN SIMULATION'}</span>
-                      </button>
+                      <div className="pt-2 pb-6 text-center">
+                        <GlassIcons
+                          items={[
+                            {
+                              id: 'run-simulation',
+                              label: loading ? 'Simulating...' : 'Run Simulation',
+                              title: 'Run Digital Twin Simulation',
+                              disabled:
+                                loading || !modelReady || !datasetReady || interventions.length === 0,
+                              onClick: handleRunSimulation,
+                              icon: loading ? <Loader2 className="animate-spin" /> : <Sparkles />,
+                            },
+                          ]}
+                          size={58}
+                          gap={0}
+                          columns={1}
+                          roundness={0.6}
+                          refraction={0.9}
+                          bevel={0.6}
+                          dispersion={0.6}
+                          frost={0.15}
+                          shine={0.85}
+                          tint="#dfdfdf"
+                          tintOpacity={0.06}
+                          iconColor="#ffffff"
+                          plate="none"
+                          hover="press"
+                          parallax={1}
+                          labels="always"
+                          intro={false}
+                          theme="dark"
+                        />
+                      </div>
                     </Sidebar>
                   ),
                 },
@@ -576,8 +632,9 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                                   type="button"
                                   onPointerDown={(e) => e.stopPropagation()}
                                   onClick={() => startEdit(item)}
-                                  className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+                                  className="uhi-glass-btn h-8 w-8"
                                   title="Edit intervention"
+                                  aria-label={`Edit ${item.label}`}
                                 >
                                   <Edit3 className="h-3.5 w-3.5" />
                                 </button>
@@ -932,158 +989,176 @@ export function DigitalTwin({ status }: DigitalTwinProps) {
                       <div className="text-sm font-semibold text-white">
                         G. Export Digital Twin Outputs
                       </div>
-                      <div className="flex flex-wrap justify-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('CSV spatial predictions', () =>
-                              exportCsv(
-                                result.spatial_points as unknown as Record<string, unknown>[],
-                                'digital_twin_spatial_predictions.csv'
-                              )
-                            )
+                      <div className="pt-1 pb-6">
+                        <GlassIcons
+                          items={
+                            [
+                              {
+                                id: 'export-spatial-csv',
+                                label: 'Spatial CSV',
+                                title: 'CSV Spatial Predictions',
+                                icon: <FileSpreadsheet />,
+                                onClick: () =>
+                                  void runExport('CSV spatial predictions', () =>
+                                    exportCsv(
+                                      result.spatial_points as unknown as Record<string, unknown>[],
+                                      'digital_twin_spatial_predictions.csv'
+                                    )
+                                  ),
+                              },
+                              {
+                                id: 'export-log-csv',
+                                label: 'Log CSV',
+                                title: 'CSV Intervention Log',
+                                icon: <ListOrdered />,
+                                onClick: () =>
+                                  void runExport('CSV intervention log', () =>
+                                    exportCsv(
+                                      result.intervention_log as unknown as Record<string, unknown>[],
+                                      'digital_twin_intervention_log.csv'
+                                    )
+                                  ),
+                              },
+                              {
+                                id: 'export-summary-csv',
+                                label: 'Report CSV',
+                                title: 'CSV Report',
+                                icon: <FileBarChart />,
+                                onClick: () =>
+                                  void runExport('CSV summary report', () =>
+                                    exportCsv(
+                                      [
+                                        {
+                                          scenario_id: result.scenario_id,
+                                          city: result.city,
+                                          place: result.place,
+                                          baseline_mean_lst_c: result.baseline_mean_lst_c,
+                                          proposed_mean_lst_c: result.proposed_mean_lst_c,
+                                          mean_change_c: result.mean_estimated_lst_change_c,
+                                          median_change_c: result.median_estimated_lst_change_c,
+                                          max_change_c: result.max_estimated_lst_change_c,
+                                          total_budget_inr: result.budget.total_budget_inr,
+                                        },
+                                      ],
+                                      'digital_twin_summary_report.csv'
+                                    )
+                                  ),
+                              },
+                              {
+                                id: 'export-json',
+                                label: 'JSON Scenario',
+                                title: 'JSON Scenario',
+                                icon: <FileJson />,
+                                onClick: () =>
+                                  void runExport('JSON scenario', () =>
+                                    exportJson(
+                                      result as unknown as Record<string, unknown>,
+                                      'digital_twin_scenario.json'
+                                    )
+                                  ),
+                              },
+                              {
+                                id: 'export-pdf',
+                                label: 'PDF Report',
+                                title: 'PDF Report',
+                                icon: <FileText />,
+                                onClick: () =>
+                                  void runExport('PDF report', () =>
+                                    exportPdf(
+                                      `Digital Twin Cooling Report — ${result.place}`,
+                                      [
+                                        {
+                                          heading: 'Model-Estimated Scenario Impact',
+                                          rows: [
+                                            {
+                                              label: 'Baseline Mean LST (°C)',
+                                              value: result.baseline_mean_lst_c,
+                                            },
+                                            {
+                                              label: 'Proposed Mean LST (°C)',
+                                              value: result.proposed_mean_lst_c,
+                                            },
+                                            {
+                                              label: 'Mean Estimated Change (°C)',
+                                              value: result.mean_estimated_lst_change_c,
+                                            },
+                                            {
+                                              label: 'Median Estimated Change (°C)',
+                                              value: result.median_estimated_lst_change_c,
+                                            },
+                                            {
+                                              label: 'Max Estimated Change (°C)',
+                                              value: result.max_estimated_lst_change_c,
+                                            },
+                                            {
+                                              label: 'Analysed Samples',
+                                              value: result.analysed_sample_count,
+                                            },
+                                          ],
+                                        },
+                                        {
+                                          heading: 'Illustrative Budget (INR)',
+                                          rows: [
+                                            {
+                                              label: 'Trees Cost (INR)',
+                                              value: result.budget.trees_cost_inr,
+                                            },
+                                            {
+                                              label: 'Park Cost (INR)',
+                                              value: result.budget.park_cost_inr,
+                                            },
+                                            {
+                                              label: 'Water Cost (INR)',
+                                              value: result.budget.water_cost_inr,
+                                            },
+                                            {
+                                              label: 'Total Budget (INR)',
+                                              value: result.budget.total_budget_inr,
+                                            },
+                                          ],
+                                        },
+                                      ],
+                                      'digital_twin_report.pdf'
+                                    )
+                                  ),
+                              },
+                              {
+                                id: 'export-html-map',
+                                label: 'HTML Map',
+                                title: 'Interactive HTML Map',
+                                icon: <MapIcon />,
+                                onClick: () =>
+                                  void runExport('Interactive HTML map', () =>
+                                    exportMapHtml(
+                                      result.latitude,
+                                      result.longitude,
+                                      result.radius_km * 1000,
+                                      mapPoints,
+                                      'digital_twin_interactive_map.html'
+                                    )
+                                  ),
+                              },
+                            ] as GlassIconsItem[]
                           }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-teal-400/50 hover:bg-zinc-900"
-                        >
-                          CSV Spatial Predictions
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('CSV intervention log', () =>
-                              exportCsv(
-                                result.intervention_log as unknown as Record<string, unknown>[],
-                                'digital_twin_intervention_log.csv'
-                              )
-                            )
-                          }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-teal-400/50 hover:bg-zinc-900"
-                        >
-                          CSV Intervention Log
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('CSV summary report', () =>
-                              exportCsv(
-                                [
-                                  {
-                                    scenario_id: result.scenario_id,
-                                    city: result.city,
-                                    place: result.place,
-                                    baseline_mean_lst_c: result.baseline_mean_lst_c,
-                                    proposed_mean_lst_c: result.proposed_mean_lst_c,
-                                    mean_change_c: result.mean_estimated_lst_change_c,
-                                    median_change_c: result.median_estimated_lst_change_c,
-                                    max_change_c: result.max_estimated_lst_change_c,
-                                    total_budget_inr: result.budget.total_budget_inr,
-                                  },
-                                ],
-                                'digital_twin_summary_report.csv'
-                              )
-                            )
-                          }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-teal-400/50 hover:bg-zinc-900"
-                        >
-                          CSV Report
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('JSON scenario', () =>
-                              exportJson(
-                                result as unknown as Record<string, unknown>,
-                                'digital_twin_scenario.json'
-                              )
-                            )
-                          }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-sky-400/50 hover:bg-zinc-900"
-                        >
-                          JSON Scenario
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('PDF report', () =>
-                              exportPdf(
-                                `Digital Twin Cooling Report — ${result.place}`,
-                                [
-                                  {
-                                    heading: 'Model-Estimated Scenario Impact',
-                                    rows: [
-                                      {
-                                        label: 'Baseline Mean LST (°C)',
-                                        value: result.baseline_mean_lst_c,
-                                      },
-                                      {
-                                        label: 'Proposed Mean LST (°C)',
-                                        value: result.proposed_mean_lst_c,
-                                      },
-                                      {
-                                        label: 'Mean Estimated Change (°C)',
-                                        value: result.mean_estimated_lst_change_c,
-                                      },
-                                      {
-                                        label: 'Median Estimated Change (°C)',
-                                        value: result.median_estimated_lst_change_c,
-                                      },
-                                      {
-                                        label: 'Max Estimated Change (°C)',
-                                        value: result.max_estimated_lst_change_c,
-                                      },
-                                      {
-                                        label: 'Analysed Samples',
-                                        value: result.analysed_sample_count,
-                                      },
-                                    ],
-                                  },
-                                  {
-                                    heading: 'Illustrative Budget (INR)',
-                                    rows: [
-                                      {
-                                        label: 'Trees Cost (INR)',
-                                        value: result.budget.trees_cost_inr,
-                                      },
-                                      {
-                                        label: 'Park Cost (INR)',
-                                        value: result.budget.park_cost_inr,
-                                      },
-                                      {
-                                        label: 'Water Cost (INR)',
-                                        value: result.budget.water_cost_inr,
-                                      },
-                                      {
-                                        label: 'Total Budget (INR)',
-                                        value: result.budget.total_budget_inr,
-                                      },
-                                    ],
-                                  },
-                                ],
-                                'digital_twin_report.pdf'
-                              )
-                            )
-                          }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-red-400/50 hover:bg-zinc-900"
-                        >
-                          PDF Report
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            runExport('Interactive HTML map', () =>
-                              exportMapHtml(
-                                result.latitude,
-                                result.longitude,
-                                result.radius_km * 1000,
-                                mapPoints,
-                                'digital_twin_interactive_map.html'
-                              )
-                            )
-                          }
-                          className="rounded-lg border border-white/15 bg-zinc-950 px-3 py-1.5 text-xs text-white hover:border-orange-400/50 hover:bg-zinc-900"
-                        >
-                          Interactive HTML Map
-                        </button>
+                          size={56}
+                          gap={48}
+                          columns={3}
+                          roundness={0.6}
+                          refraction={0.9}
+                          bevel={0.6}
+                          dispersion={0.6}
+                          frost={0.15}
+                          shine={0.85}
+                          tint="#dfdfdf"
+                          tintOpacity={0.06}
+                          iconColor="#ffffff"
+                          plate="none"
+                          hover="press"
+                          parallax={1}
+                          labels="always"
+                          intro={false}
+                          theme="dark"
+                        />
                       </div>
                       {exportSuccess && <p className="text-xs text-teal-400">{exportSuccess}</p>}
                       {exportError && <p className="text-xs text-red-400">{exportError}</p>}

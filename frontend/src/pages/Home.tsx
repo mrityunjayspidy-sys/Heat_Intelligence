@@ -1,7 +1,6 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
-  ArrowRight,
   Globe,
   Info,
   Layers,
@@ -12,6 +11,7 @@ import { SetupWarningBanner } from '../components/LoadingState';
 import { MapView } from '../components/MapView';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import BorderGlow from '../components/reactbits/BorderGlow';
+import GlassIcons from '../components/reactbits/GlassIcons';
 import VariableProximity from '../components/reactbits/VariableProximity';
 import { SetupStatus } from '../types';
 import { CITY_COORDINATE_PRESETS, TAMIL_NADU_CENTER } from '../utils/constants';
@@ -22,6 +22,7 @@ interface HomeProps {
 
 export function Home({ status }: HomeProps) {
   const heroRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-12">
@@ -72,35 +73,41 @@ export function Home({ status }: HomeProps) {
                   />
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  <Link
-                    to="/prediction"
-                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black shadow-lg transition hover:bg-zinc-200"
-                  >
-                    <VariableProximity
-                      label="Explore Prediction"
-                      fromFontVariationSettings="'wght' 550, 'opsz' 14"
-                      toFontVariationSettings="'wght' 900, 'opsz' 28"
-                      containerRef={heroRef}
-                      radius={75}
-                      falloff="linear"
-                    />
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/digital-twin"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-zinc-900/90 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
-                  >
-                    <VariableProximity
-                      label="Launch Digital Twin"
-                      fromFontVariationSettings="'wght' 550, 'opsz' 14"
-                      toFontVariationSettings="'wght' 900, 'opsz' 28"
-                      containerRef={heroRef}
-                      radius={75}
-                      falloff="linear"
-                    />
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                <div className="pt-3 pb-7">
+                  <GlassIcons
+                    items={[
+                      {
+                        id: 'hero-prediction',
+                        label: 'Explore Prediction',
+                        onClick: () => navigate('/prediction'),
+                        icon: <Thermometer />,
+                      },
+                      {
+                        id: 'hero-digital-twin',
+                        label: 'Launch Digital Twin',
+                        onClick: () => navigate('/digital-twin'),
+                        icon: <Layers />,
+                      },
+                    ]}
+                    size={68}
+                    gap={64}
+                    columns={2}
+                    roundness={0.6}
+                    refraction={0.9}
+                    bevel={0.6}
+                    dispersion={0.6}
+                    frost={0.15}
+                    shine={0.85}
+                    tint="#dfdfdf"
+                    tintOpacity={0.06}
+                    iconColor="#ffffff"
+                    plate="none"
+                    hover="press"
+                    parallax={1}
+                    labels="always"
+                    intro={false}
+                    theme="dark"
+                  />
                 </div>
               </div>
             </section>
@@ -142,7 +149,9 @@ export function Home({ status }: HomeProps) {
               to="/prediction"
               className="group flex h-full flex-col items-center justify-center p-6 text-center"
             >
-              <Thermometer className="h-5 w-5 text-orange-400" />
+              <span className="uhi-glass-btn h-12 w-12">
+                <Thermometer className="h-5 w-5 text-white" />
+              </span>
               <h4 className="mt-3 text-base font-semibold text-white group-hover:text-orange-300">
                 Heat Prediction
               </h4>
@@ -166,7 +175,9 @@ export function Home({ status }: HomeProps) {
               to="/prediction"
               className="group flex h-full flex-col items-center justify-center p-6 text-center"
             >
-              <Globe className="h-5 w-5 text-sky-400" />
+              <span className="uhi-glass-btn h-12 w-12">
+                <Globe className="h-5 w-5 text-white" />
+              </span>
               <h4 className="mt-3 text-base font-semibold text-white group-hover:text-sky-300">
                 Spatial Analysis
               </h4>
@@ -190,7 +201,9 @@ export function Home({ status }: HomeProps) {
               to="/digital-twin"
               className="group flex h-full flex-col items-center justify-center p-6 text-center"
             >
-              <Layers className="h-5 w-5 text-teal-400" />
+              <span className="uhi-glass-btn h-12 w-12">
+                <Layers className="h-5 w-5 text-white" />
+              </span>
               <h4 className="mt-3 text-base font-semibold text-white group-hover:text-teal-300">
                 Digital Twin Simulation
               </h4>

@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Cpu, Database, Info, Satellite, Sparkles } from 'lucide-react';
 import { SetupWarningBanner } from '../components/LoadingState';
 import { TemperatureCard } from '../components/TemperatureCard';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
 import BorderGlow from '../components/reactbits/BorderGlow';
+import GlassIcons from '../components/reactbits/GlassIcons';
 import VariableProximity from '../components/reactbits/VariableProximity';
 import { SetupStatus } from '../types';
 
@@ -47,6 +48,7 @@ const WORKFLOW_STAGES = [
 ];
 
 export function About({ status }: AboutProps) {
+  const navigate = useNavigate();
   const recorded = status?.model.recorded_metrics;
   const features = status?.model.features ?? [
     'NDVI',
@@ -83,13 +85,36 @@ export function About({ status }: AboutProps) {
             Scientific background, pipeline workflow, and recorded XGBoost evaluation metadata for Heat
             Intelligence (Tamil Nadu, India).
           </p>
-          <Link
-            to="/"
-            className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-zinc-950 px-3.5 py-1.5 text-xs text-zinc-200 transition hover:bg-zinc-900 hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Home</span>
-          </Link>
+          <div className="pt-2 pb-6">
+            <GlassIcons
+              items={[
+                {
+                  id: 'back-home',
+                  label: 'Back to Home',
+                  onClick: () => navigate('/'),
+                  icon: <ArrowLeft />,
+                },
+              ]}
+              size={48}
+              gap={0}
+              columns={1}
+              roundness={0.6}
+              refraction={0.9}
+              bevel={0.6}
+              dispersion={0.6}
+              frost={0.15}
+              shine={0.85}
+              tint="#dfdfdf"
+              tintOpacity={0.06}
+              iconColor="#ffffff"
+              plate="none"
+              hover="press"
+              parallax={1}
+              labels="always"
+              intro={false}
+              theme="dark"
+            />
+          </div>
         </div>
       </AnimatedContent>
 

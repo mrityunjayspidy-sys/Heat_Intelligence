@@ -1,6 +1,7 @@
-import { Download, FileJson, FileSpreadsheet, FileText, Map as MapIcon } from 'lucide-react';
+import { Download, FileJson, FileSpreadsheet, FileText, Loader2, Map as MapIcon } from 'lucide-react';
 import { useState } from 'react';
 import BorderGlow from './reactbits/BorderGlow';
+import GlassIcons, { GlassIconsItem } from './reactbits/GlassIcons';
 
 interface ExportPanelProps {
   onExportCsv?: () => Promise<void>;
@@ -38,58 +39,73 @@ export function ExportPanel({
     }
   };
 
+  const items: GlassIconsItem[] = [];
+  if (onExportCsv) {
+    items.push({
+      id: 'csv',
+      label: busy === 'csv' ? 'Exporting...' : 'CSV (Pandas)',
+      disabled: disabled || busy !== null,
+      onClick: () => void run('csv', 'CSV export', onExportCsv),
+      icon: busy === 'csv' ? <Loader2 className="animate-spin" /> : <FileSpreadsheet />,
+    });
+  }
+  if (onExportJson) {
+    items.push({
+      id: 'json',
+      label: busy === 'json' ? 'Exporting...' : 'JSON Report',
+      disabled: disabled || busy !== null,
+      onClick: () => void run('json', 'JSON report', onExportJson),
+      icon: busy === 'json' ? <Loader2 className="animate-spin" /> : <FileJson />,
+    });
+  }
+  if (onExportPdf) {
+    items.push({
+      id: 'pdf',
+      label: busy === 'pdf' ? 'Generating...' : 'PDF (ReportLab)',
+      disabled: disabled || busy !== null,
+      onClick: () => void run('pdf', 'PDF report', onExportPdf),
+      icon: busy === 'pdf' ? <Loader2 className="animate-spin" /> : <FileText />,
+    });
+  }
+  if (onExportMapHtml) {
+    items.push({
+      id: 'html',
+      label: busy === 'html' ? 'Building...' : 'Folium Map HTML',
+      disabled: disabled || busy !== null,
+      onClick: () => void run('html', 'Folium HTML map', onExportMapHtml),
+      icon: busy === 'html' ? <Loader2 className="animate-spin" /> : <MapIcon />,
+    });
+  }
+
   const inner = (
     <div className={`${bare ? 'w-full' : 'p-4'} text-center`}>
-      <div className="mb-3 flex items-center justify-center gap-2">
+      <div className="mb-4 flex items-center justify-center gap-2">
         <Download className="h-4 w-4 text-orange-400" />
         <h3 className="text-sm font-semibold text-white">Export Results & Reports</h3>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-2">
-        {onExportCsv && (
-          <button
-            type="button"
-            disabled={disabled || busy !== null}
-            onClick={() => run('csv', 'CSV export', onExportCsv)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-xs font-medium text-white hover:border-teal-400/50 hover:bg-zinc-900 disabled:opacity-50"
-          >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-teal-400" />
-            <span>{busy === 'csv' ? 'Exporting...' : 'CSV (Pandas)'}</span>
-          </button>
-        )}
-        {onExportJson && (
-          <button
-            type="button"
-            disabled={disabled || busy !== null}
-            onClick={() => run('json', 'JSON report', onExportJson)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-xs font-medium text-white hover:border-sky-400/50 hover:bg-zinc-900 disabled:opacity-50"
-          >
-            <FileJson className="h-3.5 w-3.5 text-sky-400" />
-            <span>{busy === 'json' ? 'Exporting...' : 'JSON Report'}</span>
-          </button>
-        )}
-        {onExportPdf && (
-          <button
-            type="button"
-            disabled={disabled || busy !== null}
-            onClick={() => run('pdf', 'PDF report', onExportPdf)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-xs font-medium text-white hover:border-red-400/50 hover:bg-zinc-900 disabled:opacity-50"
-          >
-            <FileText className="h-3.5 w-3.5 text-red-400" />
-            <span>{busy === 'pdf' ? 'Generating...' : 'PDF (ReportLab)'}</span>
-          </button>
-        )}
-        {onExportMapHtml && (
-          <button
-            type="button"
-            disabled={disabled || busy !== null}
-            onClick={() => run('html', 'Folium HTML map', onExportMapHtml)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-zinc-950 px-3 py-2 text-xs font-medium text-white hover:border-orange-400/50 hover:bg-zinc-900 disabled:opacity-50"
-          >
-            <MapIcon className="h-3.5 w-3.5 text-orange-400" />
-            <span>{busy === 'html' ? 'Building...' : 'Folium Map HTML'}</span>
-          </button>
-        )}
+      <div className="pb-6">
+        <GlassIcons
+          items={items}
+          size={58}
+          gap={44}
+          columns={Math.max(1, items.length)}
+          roundness={0.6}
+          refraction={0.9}
+          bevel={0.6}
+          dispersion={0.6}
+          frost={0.15}
+          shine={0.85}
+          tint="#dfdfdf"
+          tintOpacity={0.06}
+          iconColor="#ffffff"
+          plate="none"
+          hover="press"
+          parallax={1}
+          labels="always"
+          intro={false}
+          theme="dark"
+        />
       </div>
 
       {success && <p className="mt-2 text-xs text-teal-400">{success}</p>}

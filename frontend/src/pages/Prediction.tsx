@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Cpu, Layers as LayersIcon, MapPin } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Cpu, Layers as LayersIcon, Loader2, MapPin } from 'lucide-react';
 import { ChartPanel } from '../components/ChartPanel';
 import { ExportPanel } from '../components/ExportPanel';
 import { EmptyState, LoadingState, SetupWarningBanner } from '../components/LoadingState';
@@ -7,6 +7,7 @@ import { MapLayerType, MapView } from '../components/MapView';
 import { Sidebar } from '../components/Sidebar';
 import { TemperatureCard } from '../components/TemperatureCard';
 import AnimatedContent from '../components/reactbits/AnimatedContent';
+import GlassIcons from '../components/reactbits/GlassIcons';
 import GlideSelect from '../components/reactbits/GlideSelect';
 import MagicBento from '../components/reactbits/MagicBento';
 import RubberSegment from '../components/reactbits/RubberSegment';
@@ -55,6 +56,7 @@ export function Prediction({ status }: PredictionProps) {
   const [manualResult, setManualResult] = useState<PredictionResponse | null>(null);
   const [manualLoading, setManualLoading] = useState(false);
   const [manualError, setManualError] = useState<string | null>(null);
+  const manualFormRef = useRef<HTMLFormElement>(null);
 
   const datasetReady = status?.dataset.loaded ?? false;
   const modelReady = status?.model.loaded ?? false;
@@ -692,6 +694,7 @@ export function Prediction({ status }: PredictionProps) {
                   </div>
 
                   <form
+                    ref={manualFormRef}
                     onSubmit={handleManualPredict}
                     className="grid gap-4 sm:grid-cols-2 md:grid-cols-5"
                   >
@@ -788,17 +791,37 @@ export function Prediction({ status }: PredictionProps) {
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-4 pt-1 sm:col-span-2 md:col-span-5">
-                      <button
-                        type="submit"
-                        disabled={manualLoading || !modelReady}
-                        className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <Cpu className="h-4 w-4" />
-                        <span>
-                          {manualLoading ? 'Predicting...' : 'Predict Land Surface Temperature'}
-                        </span>
-                      </button>
+                    <div className="flex flex-wrap items-center justify-center gap-5 pt-2 pb-6 sm:col-span-2 md:col-span-5">
+                      <GlassIcons
+                        items={[
+                          {
+                            id: 'predict-lst',
+                            label: manualLoading ? 'Predicting...' : 'Predict LST',
+                            title: 'Predict Land Surface Temperature',
+                            disabled: manualLoading || !modelReady,
+                            onClick: () => manualFormRef.current?.requestSubmit(),
+                            icon: manualLoading ? <Loader2 className="animate-spin" /> : <Cpu />,
+                          },
+                        ]}
+                        size={56}
+                        gap={0}
+                        columns={1}
+                        roundness={0.6}
+                        refraction={0.9}
+                        bevel={0.6}
+                        dispersion={0.6}
+                        frost={0.15}
+                        shine={0.85}
+                        tint="#dfdfdf"
+                        tintOpacity={0.06}
+                        iconColor="#ffffff"
+                        plate="none"
+                        hover="press"
+                        parallax={1}
+                        labels="always"
+                        intro={false}
+                        theme="dark"
+                      />
                       {manualResult && (
                         <div className="rounded-xl border border-orange-500/35 bg-orange-500/10 px-4 py-2 text-sm text-orange-200">
                           <strong>Model Prediction:</strong> {manualResult.predicted_lst_c.toFixed(2)}{' '}

@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import GlassIcons from './components/reactbits/GlassIcons';
 import SideRays from './components/reactbits/SideRays';
 import { useSetupStatus } from './hooks/useSetupStatus';
 import { About } from './pages/About';
@@ -15,6 +16,46 @@ function ScrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [pathname]);
   return null;
+}
+
+function Footer() {
+  const navigate = useNavigate();
+  return (
+    <footer className="mt-8 border-t border-white/10 bg-black/70 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 py-5 text-center text-xs text-zinc-400 sm:px-6">
+        <span>© 2027 - Mrityunjay . All Rights Reserved. Crafted with love &amp; code.</span>
+        <GlassIcons
+          items={[
+            {
+              id: 'about-info',
+              label: 'About',
+              title: 'About the project',
+              onClick: () => navigate('/about'),
+              icon: <Info className="h-4 w-4" />,
+            },
+          ]}
+          size={36}
+          gap={0}
+          columns={1}
+          roundness={0.6}
+          refraction={0.9}
+          bevel={0.6}
+          dispersion={0.6}
+          frost={0.15}
+          shine={0.85}
+          tint="#dfdfdf"
+          tintOpacity={0.06}
+          iconColor="#ffffff"
+          plate="none"
+          hover="press"
+          parallax={1}
+          labels="hover"
+          intro={false}
+          theme="dark"
+        />
+      </div>
+    </footer>
+  );
 }
 
 export function App() {
@@ -61,19 +102,7 @@ export function App() {
             </Routes>
           </main>
 
-          <footer className="mt-8 border-t border-white/10 bg-black/70 backdrop-blur-sm">
-            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-3 px-4 py-5 text-center text-xs text-zinc-400 sm:px-6">
-              <span>© 2027 - Mrityunjay . All Rights Reserved. Crafted with love &amp; code.</span>
-              <Link
-                to="/about"
-                title="About the project"
-                aria-label="About the project"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-zinc-950 text-zinc-200 transition hover:border-white/50 hover:bg-zinc-900 hover:text-white"
-              >
-                <Info className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </footer>
+          <Footer />
         </div>
       </div>
     </BrowserRouter>
